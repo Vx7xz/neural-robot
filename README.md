@@ -15,6 +15,7 @@ the whole loop — teacher LLM included — fits on a single consumer GPU
 
 - Plan and phases: [docs/ROADMAP.md](docs/ROADMAP.md)
 - Background research and the gap we target: [docs/RESEARCH.md](docs/RESEARCH.md)
+- Windows install guide (Arabic): [docs/INSTALL_WINDOWS.md](docs/INSTALL_WINDOWS.md)
 
 ## Status
 

@@ -55,7 +55,8 @@ def test_bad_rewards_are_rejected_with_a_clear_message(source, message):
 
 
 def test_slow_reward_is_rejected():
-    slow = "def compute_reward(s, a, n, t):\n    x = 0\n    for i in range(10**7):\n        x += i\n    return 0.0\n"
+    # slow but finite, so it is caught on Windows (clock check) as well as Linux (alarm)
+    slow = "def compute_reward(s, a, n, t):\n    x = 0\n    for i in range(10**5):\n        x += i\n    return 0.0\n"
     from neural_robot.reward_code import validate
     with pytest.raises(RewardCodeError, match="too slow"):
-        validate(compile_reward(slow), TASK, time_limit_s=0.5)
+        validate(compile_reward(slow), TASK, time_limit_s=0.2)

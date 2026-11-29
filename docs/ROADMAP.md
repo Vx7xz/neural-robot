@@ -11,7 +11,8 @@ Eureka-style full training while using at least 50% less GPU time.
 - RTX 3070 (8 GB): Isaac Sim's listed minimum. Train **headless** (no
   window), use fewer parallel robots (about 512–2048), and start with light
   tasks.
-- Recommended: Ubuntu 22.04, 32 GB RAM, about 100 GB free disk.
+- Your PC: Windows + 32 GB RAM. Isaac Sim 6.x needs **Windows 11** and Python 3.12;
+  about 100 GB free disk. Guide: [INSTALL_WINDOWS.md](INSTALL_WINDOWS.md)
 
 ## Teacher AI: a local LLM
 

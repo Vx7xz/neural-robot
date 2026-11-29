@@ -18,6 +18,7 @@ import math
 import re
 import signal
 import threading
+import time
 import traceback
 from dataclasses import dataclass, field
 from typing import Any, Callable
@@ -140,9 +141,14 @@ def validate(rf: RewardFunction, task: Task, steps: int = 300, seed: int = 0, ti
     old_handler = signal.signal(signal.SIGALRM, on_alarm) if use_alarm else None
     if use_alarm:
         signal.setitimer(signal.ITIMER_REAL, time_limit_s)
+    deadline = time.perf_counter() + time_limit_s
     try:
         obs, _ = env.reset(seed=seed)
         for _ in range(steps):
+            # Windows has no SIGALRM: check the clock between calls instead
+            # (catches slow rewards; only a never-ending loop can still hang)
+            if time.perf_counter() > deadline:
+                raise _Timeout()
             action = int(rng.integers(env.action_space.n))
             next_obs, _, terminated, truncated, _ = env.step(action)
             try:
