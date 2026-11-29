@@ -35,11 +35,14 @@ free, private and works offline.
 - [x] Research what exists and pick a gap
 - [x] Write README, RESEARCH, ROADMAP
 
-### Phase 1: Teacher loop without a GPU (Claude builds)
-- [ ] LLM writes a reward function as Python code
-- [ ] Safety check: code runs without crashing
-- [ ] Train on a tiny CPU simulator (CartPole) as a stand-in
-- [ ] Feed results back to the LLM and repeat
+### Phase 1: Teacher loop without a GPU (Claude builds) — done
+- [x] LLM writes a reward function as Python code
+- [x] Safety check: code runs without crashing; errors go back to the LLM
+- [x] Train on a tiny CPU simulator (CartPole "move to target") as a stand-in
+- [x] Feed results back to the LLM and repeat
+- [x] Full vs halving comparison: −68.5% compute, success 0.729 vs 0.752
+      (mock candidates, one seed)
+- [ ] Try it with a real local model (needs Ollama on your PC)
 
 ### Phase 2: Isaac Sim setup (you, on the RTX 3070)
 - [ ] Install Isaac Sim + Isaac Lab (beginner guide will be in docs/)
@@ -54,6 +57,10 @@ free, private and works offline.
 - [ ] Short trial training for every candidate
 - [ ] Keep only the top half, train longer; repeat (successive halving)
 - [ ] Compare against the baseline: success rate vs. GPU-hours
+- [ ] Better early ranking: in Phase 1 halving cut the best candidate after
+      its first short trial (scores at 10k steps are tiny and noisy).
+      Ideas: rank by the learning trend, use more evaluation episodes
+- [ ] Repeat every comparison over several seeds (RL results vary a lot)
 
 ### Phase 5: Competition package
 - [ ] Charts: "same result, X% less GPU time"
