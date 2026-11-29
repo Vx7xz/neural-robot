@@ -1,0 +1,7 @@
+# Phase 1 (CPU stand-in simulator). Isaac Lab brings its own dependencies later.
+gymnasium>=1.0
+stable-baselines3>=2.3
+torch>=2.2
+numpy>=1.26
+requests>=2.31
+pytest>=8.0
