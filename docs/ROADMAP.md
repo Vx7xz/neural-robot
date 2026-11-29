@@ -13,6 +13,22 @@ Eureka-style full training while using at least 50% less GPU time.
   tasks.
 - Recommended: Ubuntu 22.04, 32 GB RAM, about 100 GB free disk.
 
+## Teacher AI: a local LLM
+
+The teacher runs on the same PC through **Ollama**, so the whole project is
+free, private and works offline.
+
+- Model: a 7–8B coding model in 4-bit (about 5 GB of VRAM), for example
+  Qwen2.5-Coder 7B. Pick the newest good small coding model at install time.
+- The 3070 cannot hold the LLM and Isaac Sim at the same time, so they
+  **take turns**: the LLM writes rewards, is unloaded from the GPU, then
+  training runs. (Fallback: run the LLM on the CPU; slower, but it is
+  called only a few times per round.)
+- Small models write more broken code, so every reward is checked before
+  training and errors are sent back to the LLM to fix.
+- The code talks to the LLM through a standard API, so a bigger or cloud
+  model can be swapped in without changing the rest.
+
 ## Phases
 
 ### Phase 0: Plan (done here)
