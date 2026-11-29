@@ -45,6 +45,44 @@ free, private and works offline.
       (mock candidates, one seed)
 - [ ] Try it with a real local model (needs Ollama on your PC)
 
+### Phase 1b: tiny-lr-helper as the robot's optimizer (next)
+Our own learned optimizer ([Vx7xz/tiny-lr-helper](https://github.com/Vx7xz/tiny-lr-helper),
+22 numbers, picks the learning rate per layer per step) replaces PPO's Adam.
+Story: the LLM decides *what* the robot learns (reward), the helper decides
+*how* it learns (learning rate).
+
+Why it may help:
+- Faster learning -> clearer differences after short trials -> halving keeps
+  the right candidate (our Phase 1 weakness).
+- Each LLM reward has a different scale; a fixed Adam lr (3e-4) can be wrong
+  for a good reward. The helper adapts the lr on its own.
+
+Known problems to solve:
+- The helper was trained only on supervised tasks (images, text), never RL.
+- It reads `log10(loss)`; PPO's loss can be negative -> feed it a positive
+  signal instead (for example the value loss).
+- Robot policies are tiny (~10k weights); the helper was tested on 0.3M+.
+- The released version is CUDA kernels only and owns the whole training
+  loop. We need a plain PyTorch, step-by-step optimizer version for PPO
+  (and for halving, which trains in stages), checked against the original.
+
+Steps:
+- [ ] Port pg2 (22-number helper) to a `torch.optim.Optimizer` in this repo
+- [ ] Check the port matches the CUDA original (on Kaggle or the 3070)
+- [ ] Experiment: PPO+Adam vs PPO+helper, several seeds: learning speed, and
+      does halving pick the right reward more often?
+- [ ] If it does not transfer to RL: retrain the helper on RL tasks with its
+      evolution-strategies code (a second innovation)
+
+### Phase 1c: real LLM + helper experiments on Kaggle
+Kaggle gives free NVIDIA GPUs (T4/P100, about 30 GPU-hours a week). Run the
+whole experiment inside ONE notebook (no tunnel): Ollama + a real model as
+the teacher, the helper on CUDA, our halving search, results saved to files.
+Isaac Sim does not run on Kaggle; it stays on the 3070.
+- [ ] Kaggle account phone-verified (GPU + internet in notebooks)
+- [ ] Kaggle API token saved in the cloud environment (never in the chat or repo)
+- [ ] Notebook: real-LLM evolve run; full vs halving with several seeds
+
 ### Phase 2: Isaac Sim setup (you, on the RTX 3070)
 - [ ] Install Isaac Sim + Isaac Lab (beginner guide will be in docs/)
 - [ ] Run a built-in Cartpole training headless
